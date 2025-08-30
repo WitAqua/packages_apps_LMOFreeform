@@ -1,12 +1,17 @@
 package com.libremobileos.freeform.server.ui
 
+import android.animation.Animator
 import android.annotation.SuppressLint
+import android.graphics.RenderEffect
+import android.graphics.Shader
 import android.os.Build
 import android.util.Slog
 import android.view.Display
 import android.view.GestureDetector.SimpleOnGestureListener
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
 import com.libremobileos.freeform.server.LMOFreeformServiceHolder
 import com.libremobileos.freeform.server.SystemServiceHolder
 import kotlin.math.max
@@ -92,6 +97,8 @@ class ScaleTouchListener(private val window: FreeformWindow, private val isRight
             MotionEvent.ACTION_DOWN -> {
                 startX = event.rawX
                 startY = event.rawY
+                val blur = RenderEffect.createBlurEffect(20f, 20f, Shader.TileMode.CLAMP)
+                window.freeformRootView.setRenderEffect(blur)
             }
             MotionEvent.ACTION_MOVE -> {
                 window.freeformRootView.layoutParams = window.freeformRootView.layoutParams.apply {
@@ -115,6 +122,7 @@ class ScaleTouchListener(private val window: FreeformWindow, private val isRight
                     )
                     window.freeformView.surfaceTexture!!.setDefaultBufferSize(window.freeformConfig.freeformWidth, window.freeformConfig.freeformHeight)
                 }
+                window.freeformRootView.setRenderEffect(null)
             }
         }
         return true
